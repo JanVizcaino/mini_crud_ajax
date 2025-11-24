@@ -1,23 +1,19 @@
 <?php
+session_start();
 
-declare(strict_types=1);
-/**
- * Esta página solo verifica que el servidor PHP 8.4 funciona.
- * Más adelante, la Parte 1 mostrará el CRUD clásico (sin AJAX).
- */
+// Si ya hay un usuario en sesión, redirige según su rol
+if (isset($_SESSION['usuario'])) {
+    $rol = $_SESSION['usuario']['rol'] ?? '';
+    if ($rol === 'admin') {
+        header('Location: adminpannel.php');
+        exit;
+    } else {
+        header('Location: sociograma.php');
+        exit;
+    }
+}
+
+// Si no hay usuario logueado → redirige al login
+header('Location: login.php');
+exit;
 ?>
-<!doctype html>
-<html lang="es">
-
-<head>
-    <meta charset="utf-8">
-    <title>Mini CRUD (Parte 1)</title>
-</head>
-
-<body>
-    <h1>Mini CRUD en JSON (sin Base de Datos) — Parte 1</h1>
-    <p>Servidor PHP 8.4 funcionando dentro de Docker.</p>
-    <p><a href="/index_ajax.html">Ir a Parte 2 (AJAX con fetch)</a></p>
-</body>
-
-</html>

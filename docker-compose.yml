@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: mini-crud-php84
+    container_name: mini-crud-php84_v2
     ports:
       - "8080:80"
     volumes:

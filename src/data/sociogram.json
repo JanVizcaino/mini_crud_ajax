@@ -1,0 +1,22 @@
+[
+    {
+        "user": null,
+        "email": null,
+        "grupo": "DAW1",
+        "preferido_1": "Pablo",
+        "preferido_2": "Xavi",
+        "evitar_1": "Elsa",
+        "motivo_preferencia": "Me gustan",
+        "fecha": "2025-11-24 16:11:59"
+    },
+    {
+        "user": "user",
+        "email": "user@gmail.com",
+        "grupo": "DAW1",
+        "preferido_1": "Pablo",
+        "preferido_2": "Xavi",
+        "evitar_1": "Elsa",
+        "motivo_preferencia": "Me gustan",
+        "fecha": "2025-11-24 16:12:35"
+    }
+]

@@ -1,0 +1,16 @@
+[
+    {
+        "id": "9cd29f78b52cbc67",
+        "nombre": "jan",
+        "email": "jan@gmail.com",
+        "rol": "admin",
+        "password": "$2y$12$SMrbdnfaQPW7pm6OJzfF0OxG5TU4C5fNTtjJYVmIf4nYAvBLDkFAm"
+    },
+    {
+        "id": "546924156bb41dc9",
+        "nombre": "user",
+        "email": "user@gmail.com",
+        "rol": "usuario",
+        "password": "$2y$12$mFakJ\/stpisvA7SCkkNNR.uQfkkaICtB5AKqLnrcgHo.QFweYbmGW"
+    }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "seccion": "Identificación",
+    "campos": [
+      {"tipo": "select", "label": "Grupo", "name": "grupo", "id": "grupo", "required": true, "opciones": ["DAW1", "DAW2"], "placeholder": null, "min": null, "max": null, "step": null, "value": ""}
+    ]
+  },
+  {
+    "seccion": "Preferencias de colaboración",
+    "campos": [
+      {"tipo": "text", "label": "Preferido 1", "name": "preferido_1", "id": "preferido_1", "required": true, "maxlength": 100, "minlength": 2, "placeholder": "Persona o rol", "min": null, "max": null, "step": null, "value": ""},
+      {"tipo": "text", "label": "Preferido 2", "name": "preferido_2", "id": "preferido_2", "required": false, "maxlength": 100, "minlength": 2, "placeholder": "Persona o rol (opcional)", "min": null, "max": null, "step": null, "value": ""},
+      {"tipo": "text", "label": "Evitar 1", "name": "evitar_1", "id": "evitar_1", "required": false, "maxlength": 100, "minlength": 2, "placeholder": "Persona o rol (opcional)", "min": null, "max": null, "step": null, "value": ""},
+      {"tipo": "textarea", "label": "Motivo de la preferencia", "name": "motivo_preferencia", "id": "motivo_preferencia", "required": true, "maxlength": 300, "rows": 4, "placeholder": "Explica brevemente (máx. 300 caracteres)", "min": null, "max": null, "step": null, "value": ""}
+    ]
+  }
+]

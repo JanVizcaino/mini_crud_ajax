@@ -47,7 +47,7 @@ function existeEmailDuplicado(array $usuarios, string $emailNormalizado): bool {
 }
 
 // 2) Ruta al archivo de persistencia (misma carpeta)
-$rutaArchivoDatosJson = __DIR__ . '/data.json';
+$rutaArchivoDatosJson = __DIR__ . '/data/data.json';
 
 // 2.1) Si no existe, lo creamos con un array JSON vacío ([])
 if (!file_exists($rutaArchivoDatosJson)) {
@@ -79,6 +79,9 @@ if ($metodoHttpRecibido === 'POST' && $accionSolicitada === 'create') {
     // Extraemos datos y normalizamos
     $nombreUsuarioNuevo = trim((string) ($datosDecodificados['nombre'] ?? $_POST['nombre'] ?? ''));
     $correoUsuarioNuevo = trim((string) ($datosDecodificados['email']  ?? $_POST['email']  ?? ''));
+    $rolUsuarioNuevo = trim((string) ($datosDecodificados['rol'] ?? $_POST['rol'] ?? 'usuario'));
+    $contrasenaUsuarioNueva = trim((string) ($datosDecodificados['password'] ?? $_POST['password'] ?? ''));
+
     $correoUsuarioNormalizado = mb_strtolower($correoUsuarioNuevo);
 
     // Validación mínima en servidor
@@ -102,11 +105,27 @@ if ($metodoHttpRecibido === 'POST' && $accionSolicitada === 'create') {
         responder_json_error('Ya existe un usuario con ese email.', 409);
     }
 
+    if ($rolUsuarioNuevo === '' || $contrasenaUsuarioNueva === '') {
+        responder_json_error('Los campos "rol" y "password" son obligatorios.', 422);
+    }
+    if (mb_strlen($rolUsuarioNuevo) > 30) {
+        responder_json_error('El campo "rol" excede los 30 caracteres.', 422);
+    }
+    if (mb_strlen($contrasenaUsuarioNueva) > 255) {
+        responder_json_error('El campo "password" es demasiado largo.', 422);
+    }
+
+    $contrasenaHasheada = password_hash($contrasenaUsuarioNueva, PASSWORD_DEFAULT);
+
     // Agregamos y persistimos
     $listaUsuarios[] = [
-        'nombre' => $nombreUsuarioNuevo,
-        'email'  => $correoUsuarioNormalizado,
+        'id'       => bin2hex(random_bytes(8)),
+        'nombre'   => $nombreUsuarioNuevo,
+        'email'    => $correoUsuarioNormalizado,
+        'rol'      => $rolUsuarioNuevo,
+        'password' => $contrasenaHasheada,
     ];
+
 
     file_put_contents(
         $rutaArchivoDatosJson,
@@ -114,6 +133,46 @@ if ($metodoHttpRecibido === 'POST' && $accionSolicitada === 'create') {
     );
 
     responder_json_exito($listaUsuarios, 201);
+}
+
+if ($metodoHttpRecibido === 'PUT' && $accionSolicitada === 'edit') {
+    $cuerpoBruto = (string) file_get_contents('php://input');
+    $datosDecodificados = json_decode($cuerpoBruto, true) ?? [];
+
+    $id = $datosDecodificados['id'] ?? null;
+    if ($id === null) {
+        responder_json_error('Falta el ID del usuario.', 422);
+    }
+
+    $nombre = trim((string) ($datosDecodificados['nombre'] ?? ''));
+    $email  = trim((string) ($datosDecodificados['email'] ?? ''));
+    $rol    = trim((string) ($datosDecodificados['rol'] ?? ''));
+
+    if ($nombre === '' || $email === '' || $rol === '') {
+        responder_json_error('Todos los campos son obligatorios.', 422);
+    }
+
+    $encontrado = false;
+    foreach ($listaUsuarios as &$u) {
+        if ($u['id'] === $id) {
+            $u['nombre'] = $nombre;
+            $u['email']  = mb_strtolower($email);
+            $u['rol']    = $rol;
+            $encontrado = true;
+            break;
+        }
+    }
+
+    if (!$encontrado) {
+        responder_json_error('No existe el usuario con ese ID.', 404);
+    }
+
+    file_put_contents(
+        $rutaArchivoDatosJson,
+        json_encode($listaUsuarios, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "\n"
+    );
+
+    responder_json_exito($listaUsuarios);
 }
 
 // 6) ELIMINAR usuario: POST /api.php?action=delete

@@ -1,0 +1,56 @@
+[
+  {
+    "seccion": "Identificación",
+    "campos": [
+      {"tipo": "select", "label": "Grupo", "name": "grupo", "id": "grupo", "required": true, "opciones": ["DAW1", "DAW2"], "placeholder": null, "min": null, "max": null, "step": null, "value": ""}
+    ]
+  },
+  {
+    "seccion": "Preferencias de colaboración",
+    "campos": [
+      {"tipo": "text", "label": "Preferido 1", "name": "preferido_1", "id": "preferido_1", "required": true, "maxlength": 100, "minlength": 2, "placeholder": "Persona o rol", "min": null, "max": null, "step": null, "value": ""},
+      {"tipo": "text", "label": "Preferido 2", "name": "preferido_2", "id": "preferido_2", "required": false, "maxlength": 100, "minlength": 2, "placeholder": "Persona o rol (opcional)", "min": null, "max": null, "step": null, "value": ""},
+      {"tipo": "text", "label": "Evitar 1", "name": "evitar_1", "id": "evitar_1", "required": false, "maxlength": 100, "minlength": 2, "placeholder": "Persona o rol (opcional)", "min": null, "max": null, "step": null, "value": ""},
+      {"tipo": "textarea", "label": "Motivo de la preferencia", "name": "motivo_preferencia", "id": "motivo_preferencia", "required": true, "maxlength": 300, "rows": 4, "placeholder": "Explica brevemente (máx. 300 caracteres)", "min": null, "max": null, "step": null, "value": ""}
+    ]
+  },
+  {
+    "seccion": "Rol y habilidades",
+    "campos": [
+      {"tipo": "radio", "label": "Rol habitual", "name": "rol_habitual", "id": "rol_habitual", "required": true, "opciones": ["frontend","backend","fullstack","devops"], "placeholder": null, "min": null, "max": null, "step": null, "value": ""},
+      {"tipo": "select", "label": "Lenguaje fuerte", "name": "lenguaje_fuerte", "id": "lenguaje_fuerte", "required": true, "opciones": ["PHP","JS","Python","Java","otro"], "placeholder": null, "min": null, "max": null, "step": null, "value": ""},
+      {"tipo": "number", "label": "Experiencia en proyectos (años)", "name": "experiencia_proyectos", "id": "experiencia_proyectos", "required": true, "min": 0, "max": 50, "step": 1, "value": 0, "placeholder": "0 a 50 años", "maxlength": null, "minlength": null}
+    ]
+  },
+  {
+    "seccion": "Dinámica y comunicación",
+    "campos": [
+      {"tipo": "radio", "label": "Comunicación preferida", "name": "comunicacion", "id": "comunicacion", "required": true, "opciones": ["sincrona","asincrona","mixta"], "placeholder": null, "min": null, "max": null, "step": null, "value": ""},
+      {"tipo": "checkbox", "label": "Herramientas", "name": "herramientas", "id": "herramientas", "required": true, "opciones": ["GitHub","Discord","Slack","Trello","OTRAS"], "placeholder": null, "min": null, "max": null, "step": null, "value": ""},
+      {"tipo": "time", "label": "Hora inicio disponibilidad", "name": "hora_inicio", "id": "hora_inicio", "required": false, "placeholder": "Ej. 09:00", "min": "06:00", "max": "22:00", "step": 300, "value": ""},
+      {"tipo": "time", "label": "Hora fin disponibilidad", "name": "hora_fin", "id": "hora_fin", "required": false, "placeholder": "Ej. 18:00", "min": "07:00", "max": "23:59", "step": 300, "value": ""}
+    ]
+  },
+  {
+    "seccion": "Organización y bienestar",
+    "campos": [
+      {"tipo": "select", "label": "Gestión del tiempo", "name": "gestion_tiempo", "id": "gestion_tiempo", "required": true, "opciones": ["baja","media","alta"], "placeholder": null, "min": null, "max": null, "step": null, "value": ""},
+      {"tipo": "range", "label": "Estrés en proyecto", "name": "estres_proyecto", "id": "estres_proyecto", "required": false, "min": 1, "max": 5, "step": 1, "value": 3, "placeholder": "1 = bajo, 5 = alto", "maxlength": null, "minlength": null},
+      {"tipo": "radio", "label": "Preferencia de espacio", "name": "preferencia_espacio", "id": "preferencia_espacio", "required": false, "opciones": ["silencio","ruido_blanco","musica"], "placeholder": null, "min": null, "max": null, "step": null, "value": ""}
+    ]
+  },
+  {
+    "seccion": "Logística",
+    "campos": [
+      {"tipo": "select", "label": "Dispositivo principal", "name": "dispositivo", "id": "dispositivo", "required": true, "opciones": ["portátil","sobremesa"], "placeholder": null, "min": null, "max": null, "step": null, "value": ""},
+      {"tipo": "radio", "label": "Sistema operativo preferido", "name": "so_preferido", "id": "so_preferido", "required": true, "opciones": ["Windows","macOS","Linux"], "placeholder": null, "min": null, "max": null, "step": null, "value": ""},
+      {"tipo": "color", "label": "Color del equipo", "name": "color_equipo", "id": "color_equipo", "required": false, "value": "#000000", "placeholder": null, "min": null, "max": null, "step": null, "maxlength": null, "minlength": null}
+    ]
+  },
+  {
+    "seccion": "Observaciones",
+    "campos": [
+      {"tipo": "textarea", "label": "Comentarios", "name": "comentarios", "id": "comentarios", "required": false, "maxlength": 1000, "rows": 4, "placeholder": "Añade cualquier observación adicional (opcional)", "min": null, "max": null, "step": null, "value": ""}
+    ]
+  }
+]
