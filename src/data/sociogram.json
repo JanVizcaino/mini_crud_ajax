@@ -18,5 +18,25 @@
         "evitar_1": "Elsa",
         "motivo_preferencia": "Me gustan",
         "fecha": "2025-11-24 16:12:35"
+    },
+    {
+        "user": "user",
+        "email": "user@gmail.com",
+        "grupo": "DAW1",
+        "preferido_1": "sdfs",
+        "preferido_2": "sdfsd",
+        "evitar_1": "sf",
+        "motivo_preferencia": "sfdsf",
+        "fecha": "2025-11-25 15:56:30"
+    },
+    {
+        "user": "user",
+        "email": "user@gmail.com",
+        "grupo": "DAW1",
+        "preferido_1": "sdfs",
+        "preferido_2": "sdfsd",
+        "evitar_1": "sf",
+        "motivo_preferencia": "sfdsf",
+        "fecha": "2025-11-25 15:57:08"
     }
 ]

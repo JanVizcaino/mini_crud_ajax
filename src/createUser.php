@@ -7,7 +7,6 @@ if (isset($_SESSION['usuario'])) {
     } else {
         header('Location: sociograma.php');
     }
-    exit;
 } else {
     header('Location: login.php');
 }

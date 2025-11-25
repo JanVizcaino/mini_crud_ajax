@@ -111,11 +111,37 @@ $totalRespuestas = count($contenido);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Confirmación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <h1>✅ Datos guardados correctamente</h1>
-    <p>Gracias <strong><?= e($datos['nombre'] ?? 'usuario') ?></strong> por completar el sociograma.</p>
-    <p>Total de respuestas recogidas: <strong><?= $totalRespuestas ?></strong></p>
-    <p><a href="index.php">Rellenar otro formulario</a></p>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+
+    <div class="bg-white w-full max-w-md p-6 rounded-xl shadow-lg border border-gray-200 flex flex-col gap-4 text-center">
+
+        <h1 class="text-2xl font-semibold text-green-600 flex items-center justify-center gap-2">
+            ✅ Datos guardados correctamente
+        </h1>
+
+        <p class="text-gray-700">
+            Gracias <strong class="font-semibold text-gray-900"><?= e($datos['nombre'] ?? 'usuario') ?></strong> por completar el sociograma.
+        </p>
+
+        <p class="text-gray-700">
+            Total de respuestas recogidas:
+            <strong class="font-semibold text-gray-900"><?= $totalRespuestas ?></strong>
+        </p>
+
+        <a href="index.php"
+           class="mt-4 inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">
+           Rellenar otro formulario
+        </a>
+
+        <a href="logout.php"
+           class="inline-block bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition">
+           Cerrar sesión
+        </a>
+
+    </div>
+
 </body>
 </html>
